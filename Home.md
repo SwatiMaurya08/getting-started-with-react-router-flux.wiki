@@ -12,4 +12,4 @@ React is one of the world's most popular technologies for building web apps to
 7. [React Router](https://github.com/SwatiMaurya08/getting-started-with-react-router-flux/wiki/React-Router)
 8. [Forms](https://github.com/SwatiMaurya08/getting-started-with-react-router-flux/wiki/Forms)
 9. [Flux](https://github.com/SwatiMaurya08/getting-started-with-react-router-flux/wiki/Flux)
-10.[Flux Demos](https://github.com/SwatiMaurya08/getting-started-with-react-router-flux/wiki/Flux-Demos)
+10. [Flux Demos](https://github.com/SwatiMaurya08/getting-started-with-react-router-flux/wiki/Flux-Demos)
