@@ -2,10 +2,45 @@
 
 ## Intro
 
-In the previous module, we created our first React components. We utilized custom routing and a centralized header to support client-side navigation. Now it's time to discuss the tools that we need to create more dynamic components. First, in this module, we'll discuss props, which allow you to pass data to your components, and state, which allows you to declare local data in your component that can change over time. Then we'll discuss React's multiple lifecycle methods for class-based components. Lifecycle methods allow us to initialize class components and attach behaviors at specific points in time. We'll handle dynamic child components by assigning keys to elements. And don't worry, we'll do plenty of coding as well. Along the way, we'll enhance some components to put these features to work.
+In the previous module, we created our first React components. We utilized custom routing and a centralized header to support client-side navigation. Now it's time to discuss the tools that we need to create more dynamic components. First, in this page, we'll discuss: 
+* `props`, which allow you to pass data to your components, 
+* `state`, which allows you to declare local data in your component that can change over time. 
+* React's multiple `lifecycle` methods for class-based components. 
+    
+    Lifecycle methods allow us to:
+1. initialize class components 
+2. attach behaviors at specific points in time. 
+3. handle dynamic child components by assigning keys to elements. 
 
-Props and State
-Data for a React component is held in two places, props and state. Let's discuss props first. Props is short for properties. Props allow you to pass data down to child components. Props look like HTML attributes. Here's an example component called Avatar. This component assumes that a username prop is passed in, so I say props.username to reference that prop. If this were a class component, then I would say this.props .username. And here's an example of passing a prop to the Avatar component. So, note that props look a lot like HTML attributes. I could also pass a variable in by wrapping the variable in curly braces. And here's an important point: props are immutable. Since they're passed down from the parent, they're effectively owned by the parent, so you can't change props. If you want to change data that's passed in on props, you typically call a function passed in from the parent. So, what if you want to hold data that changes over time? Well, that's what state is for. Let's discuss that next. The second place that a React component holds data is state. Unlike props, state is mutable, so state is used full for holding data that your component needs to change over time. A common example is values for form fields. However, you don't set state directly. Instead, you call setState to change state within class components, or you can use the useState or useReducer Hooks in function components. We'll discuss Hooks a little later in the module. But as an example, to access a username stored in state, I'd say state.username in a function component or this.state .username in a class component. Here's an example of handling state in a class component. If I want to hold a value in state in a class component, I can initialize the state in the constructor. Note that I need to call super(props) first in the constructor. In the onChange function, I'm calling setState to set the value and state to the value that was just typed in the input declared down below. Alternatively, in a class component, I can also declare state using a class field. I recommend this approach since it avoids having to declare a constructor. As you can see, this requires less typing. We'll implement both props and state in upcoming clips.
+
+## Props and State
+
+**Data for a React component is held in two places, props and state.Props is short for properties.Props allow you to pass data down to child components.Props look like HTML attributes.**
+```javascript
+function Avatar(props){
+return <img src={"images/" + props.username}/>;
+}
+```
+
+Here's an example component called Avatar. 
+This component assumes that a username prop is passed in, so I say `props.username` to reference that prop. 
+If this were a class component, then I would say `this.props .username`. 
+```javascript
+<Avatar username="Swati"/>
+```
+And here's an example of passing a prop to the Avatar component. So, note that props look a lot like HTML attributes.
+```javascript
+<Avatar username={username}/>
+```
+ I could also pass a variable in by wrapping the variable in curly braces. 
+
+And here's an important point: **props are immutable.** Since they're passed down from the parent, they're effectively owned by the parent, so you can't change props. If you want to change data that's passed in on props, you typically call a function passed in from the parent. 
+
+So, what if you want to hold data that changes over time? Well, that's what `state` is for.
+
+The second place that a React component holds data is state. Unlike props, **state is mutable**, so state is used full for holding data that your component needs to change over time. 
+
+A common example is values for form fields. However, you don't set state directly. Instead, you call setState to change state within class components, or you can use the useState or useReducer Hooks in function components. We'll discuss Hooks a little later in the module. But as an example, to access a username stored in state, I'd say state.username in a function component or this.state .username in a class component. Here's an example of handling state in a class component. If I want to hold a value in state in a class component, I can initialize the state in the constructor. Note that I need to call super(props) first in the constructor. In the onChange function, I'm calling setState to set the value and state to the value that was just typed in the input declared down below. Alternatively, in a class component, I can also declare state using a class field. I recommend this approach since it avoids having to declare a constructor. As you can see, this requires less typing. We'll implement both props and state in upcoming clips.
 
 Lifecycle Methods
 Each React class component has a lifecycle, so there's a list of functions that allow you to run code at various parts of the component's lifecycle. Again, note that these special methods only exist on class components. You can do similar things on functional components using a different feature called Hooks that we'll discuss later. Let's quickly explore when and where each of these lifecycle methods are called and consider why each is useful. The constructor is called before the component is mounted, so this function is a great spot to initialize state and bind event methods. However, as I showed in the previous clip, you don't have to use the constructor to initialize state, and, in fact, I prefer to avoid it since it's a little less typing. Render runs any time that state or props change. Render typically returns your JSX, but you can also return arrays, strings, numbers, Booleans, or null. So, in this function, you declare what your component outputs. And note that this method is only required on class components. With function components, whatever you return is assumed to be what your component should render. Note that your render function should be pure, so it shouldn't modify state or directly interact with the browser. ComponentDidMount runs immediately after the component is mounted. By the time this function is called, the component's DOM exists. So, this is a handy spot to access the DOM, set up subscriptions, integrate with third-party frameworks, set timers, and make HTTP requests. You can also safely call setState in this lifecycle method. ComponentDidUpdate is invoked immediately after the component's updates are flushed to the DOM, so this isn't called on initial render. This function allows you to operate on the DOM immediately after the component has been updated and re-rendered in the DOM. ComponentWillUnmount runs just before a component is unmounted from the DOM, so this is a good place to clean up by destroying any related resources, subscriptions, or DOM elements that were created when the component was mounted. This isn't a complete list, but these are the lifecycle methods that you're most likely to use.
